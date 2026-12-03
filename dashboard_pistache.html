@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PISTACHE · Dashboard Principal — Datos DEMO</title>
+
+  <!-- Tipografías de referencia del ejemplo (Orbitron/Syne, Plus Jakarta Sans, Alex Brush) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Syne:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Alex+Brush&display=swap" rel="stylesheet">
+
+  <!-- Interfaz responsive y utilidades -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.2.4"></script>
+
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --panel: #101828;
+      --panel-2: #16203a;
+      --card: #162036;
+      --border: #1e293b;
+      --border-2: #253550;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --faint: #475569;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --pink: #f472b6;
+      --green: #34d399;
+      --amber: #facc15;
+      --red: #f87171;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 30% 12%, rgba(129, 140, 248, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 85% 75%, rgba(244, 114, 182, 0.10) 0%, transparent 50%),
+        radial-gradient(circle at 15% 70%, rgba(56, 189, 248, 0.09) 0%, transparent 50%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Anillo neón arcoíris rotatorio (adaptación del ejemplo de referencia) ---- */
+    @keyframes neonRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes neonPulse {
+      0%, 100% { filter: drop-shadow(0 0 14px rgba(129, 140, 248, 0.6)) drop-shadow(0 0 26px rgba(56, 189, 248, 0.5)); }
+      50%      { filter: drop-shadow(0 0 20px rgba(129, 140, 248, 0.9)) drop-shadow(0 0 34px rgba(244, 114, 182, 0.6)); }
+    }
+
+    .ring { position: relative; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .ring-glow {
+      position: absolute; inset: -7px; border-radius: 50%;
+      background: conic-gradient(from 0deg, #f472b6 0deg, #c084fc 60deg, #60a5fa 120deg, #34d399 180deg, #facc15 240deg, #fb923c 300deg, #f472b6 360deg);
+      animation: neonRotate 1.6s linear infinite;
+    }
+    .ring-inner {
+      position: relative; width: 100%; height: 100%; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 22px; font-weight: 800;
+    }
+
+    /* ---- Tarjeta de panel ---- */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 8px 24px var(--shadow);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card.taller { padding: 20px; }
+
+    /* ---- Encabezados de sección con anillo neón ---- */
+    .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .section-ring { position: relative; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .section-ring-glow {
+      position: absolute; inset: -6px; border-radius: 50%;
+      background: conic-gradient(from 0deg, #38bdf8 0deg, #818cf8 90deg, #34d399 180deg, #f472b6 270deg, #38bdf8 360deg);
+      animation: neonRotate 1.2s linear infinite;
+    }
+    .section-ring-inner { position: relative; width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--bg); color: var(--text); font-size: 17px; font-weight: 800; }
+    .section-title { font-family: "Orbitron", sans-serif; font-size: 20px; font-weight: 700; color: var(--text); }
+
+    h3.module-name { font-family: "Syne", sans-serif; font-weight: 800; font-size: 16px; color: var(--text); margin: 0; }
+    .module-desc { font-size: 12.5px; line-height: 1.5; color: #cbd5e1; }
+
+    /* ---- Píldoras de estado ---- */
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .pill-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    .pill-ok     { color: var(--green);    background: rgba(52, 211, 153, 0.13); box-shadow: 0 0 10px rgba(52, 211, 153, 0.5); }
+    .pill-warn   { color: var(--amber);    background: rgba(250, 204, 21, 0.13); box-shadow: 0 0 10px rgba(250, 204, 21, 0.5); }
+    .pill-err    { color: var(--red);      background: rgba(248, 113, 113, 0.13); box-shadow: 0 0 10px rgba(248, 113, 113, 0.55); }
+    .pill-off    { color: var(--muted);    background: var(--panel-2); }
+    .pill-info   { color: var(--cyan);     background: rgba(56, 189, 248, 0.13); box-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
+
+    /* ---- Barras de progreso / almacenamiento ---- */
+    .bar { height: 8px; border-radius: 4px; background: var(--panel-2); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--cyan) 0%, var(--indigo) 55%, var(--green) 100%); box-shadow: 0 0 10px rgba(56, 189, 248, 0.6); }
+
+    /* ---- Tablas ---- */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--border); background: var(--bg); }
+    td { padding: 10px 12px; border-bottom: 1px solid rgba(30, 41, 59, 0.7); color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(22, 32, 58, 0.6); }
+    .link-neon { color: var(--cyan); font-weight: 600; text-decoration: none; }
+    .link-neon:hover { text-shadow: 0 0 8px rgba(56, 189, 248, 0.6); }
+
+    /* ---- Botones ---- */
+    .btn-neon {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      color: var(--bg); border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--cyan), var(--indigo));
+      box-shadow: 0 0 14px rgba(129, 140, 248, 0.5);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-neon:hover { transform: translateY(-1px); box-shadow: 0 0 20px rgba(129, 140, 248, 0.75); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      color: #cbd5e1; background: var(--panel-2); border: 1px solid var(--border-2); cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-danger {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      color: #fecaca; background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.3); box-shadow: 0 0 10px rgba(248, 113, 113, 0.35); cursor: pointer;
+    }
+    .btn-danger:hover { box-shadow: 0 0 16px rgba(248, 113, 113, 0.6); }
+
+    /* ---- Tabs / navegación identificables ---- */
+    .nav-btn {
+      display: inline-flex; align-items: center; padding: 7px 12px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 600; color: #cbd5e1; background: var(--panel-2);
+      border: 1px solid var(--border-2); cursor: pointer; transition: all 0.15s ease;
+    }
+    .nav-btn:hover { border-color: var(--indigo); color: var(--cyan); }
+    .nav-btn.active { border-color: var(--cyan); color: var(--cyan); background: rgba(56, 189, 248, 0.1); }
+
+    .badge {
+      display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 10.5px;
+      font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      background: var(--panel-2); color: var(--muted); border: 1px solid var(--border-2);
+    }
+    .badge-cyan { background: rgba(56, 189, 248, 0.12); color: var(--cyan); border-color: rgba(56, 189, 248, 0.3); }
+    .badge-ok { background: rgba(52, 211, 153, 0.12); color: var(--green); border-color: rgba(52, 211, 153, 0.3); }
+
+    /* ---- Demo note ---- */
+    .demo-note { font-size: 10.5px; letter-spacing: 0.06em; color: var(--amber); display: flex; align-items: center; gap: 6px; }
+
+    .dot-neon { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: linear-gradient(90deg, var(--cyan), var(--indigo)); box-shadow: 0 0 6px rgba(129, 140, 248, 0.7); }
+  </style>
+</head>
+
+<body class="bg-[#0a0e17]">
+
+  <!-- ============================= HEADER ============================= -->
+  <header class="sticky top-0 z-20 border-b border-[#1e293b]/60 bg-[#0a0e17]/90 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-5 md:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="ring ring-header-ring" aria-hidden="true">
+          <span class="ring-glow"></span>
+          <span class="ring-inner">🛡</span>
+        </span>
+        <div>
+          <div class="text-2xl md:text-3xl font-black font-[Orbitron,sans-serif] text-[#e2e8f0]">PISTACHE</div>
+          <div class="text-[10.5px] uppercase tracking-[0.28em] text-[#38bdf8]">v1.2.0-DEMO</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 flex-wrap justify-end">
+        <span class="pill pill-ok"> <span class="pill-dot bg-[#34d399]"></span> Sesión protegida (DATOS DEMO) </span>
+        <span class="pill pill-info"> <span class="pill-dot bg-[#38bdf8]"></span> USB: Conectado (DATOS DEMO) </span>
+        <span id="clock" class="pill pill-off text-[11px]" aria-live="polite"></span>
+        <button class="btn-ghost" title="Abrir configuración (Panel sin ejecución en DEMO)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3.4"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-1-.82h0a1.65 1.65 0 0 0 0-3.3H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1 1.65 1.65 0 0 0 1 1.51V15z"></path>
+          </svg>
+          Configuración
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegación hacia los seis subsistemas -->
+    <nav class="mx-auto max-w-7xl px-5 md:px-8 py-2.5 flex flex-wrap gap-2 border-t border-[#1e293b]/60">
+      <button class="nav-btn active" data-anchor="#m01" title="Device Intelligence">M01 Device Intelligence</button>
+      <button class="nav-btn" data-anchor="#m02" title="Network Intelligence">M02 Network Intelligence</button>
+      <button class="nav-btn" data-anchor="#m03" title="Vulnerability Intelligence">M03 Vulnerability Intelligence</button>
+      <button class="nav-btn" data-anchor="#m04" title="Security Assessment">M04 Security Assessment</button>
+      <button class="nav-btn" data-anchor="#m05" title="Sample Analysis">M05 Sample Analysis</button>
+      <button class="nav-btn" data-anchor="#m06" title="Evidence & Reporting">M06 Evidence & Reporting</button>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- ==================== 1. SYSTEM OVERVIEW ==================== -->
+    <section class="mx-auto max-w-7xl px-5 md:px-8 pt-8 md:pt-10 pb-6">
+      <div class="section-head">
+        <span class="section-ring">
+          <span class="section-ring-glow"></span>
+          <span class="section-ring-inner">01</span>
+        </span>
+        <div>
+          <div class="section-title">System Overview</div>
+          <div class="text-xs uppercase tracking-widest mt-0.5" style="color:#64748b; letter-spacing:0.14em;">Estado general — DATOS DEMO</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="card">
+          <div class="demo-note">🔹 DATOS DEMO</div>
+          <div class="font-[Orbitron,sans-serif] font-black text-sm text-[#e2e8f0]">Orquestador</div>
+          <span class="pill pill-ok w-fit">● Operativo (DATOS DEMO)</span>
+          <div class="text-xs text-[#94a3b8]">Uptime (DEMO): 02:14:31</div>
+        </div>
+        <div class="card">
+          <div class="demo-note">🔹 DATOS DEMO</div>
+          <div class="font-[Orbitron,sans-serif] font-black text-sm text-[#e2e8f0]">Módulos disponibles</div>
+          <span class="pill pill-ok w-fit">● 6/6 (DATOS DEMO)</span>
+          <div class="text-xs text-[#94a3b8]">Arquitectura modular — 6 subsistemas</div>
+        </div>
+        <div class="card">
+          <div class="demo-note">🔹 DATOS DEMO</div>
+          <div class="font-[Orbitron,sans-serif] font-black text-sm text-[#e2e8f0]">Tareas activas</div>
+          <span class="pill pill-warn w-fit">● 2 (DATOS DEMO)</span>
+          <div class="text-xs text-[#94a3b8]">En proceso</div>
+        </div>
+        <div class="card">
+          <div class="demo-note">🔹 DATOS DEMO</div>
+          <div class="font-[Orbitron,sans-serif] font-black text-sm text-[#e2e8f0]">Alertas</div>
+          <span class="pill pill-err w-fit">● 4 (DATOS DEMO)</span>
+          <div class="text-xs text-[#94a3b8]">Requieren revisión</div>
+        </div>
+        <div class="card">
+          <div class="demo-note">🔹 DATOS DEMO</div>
+          <div class="flex justify-between items-center">
+            <div class="font-[Orbitron,sans-serif] font-black text-sm text-[#e2e8f0]">Almacenamiento</div>
+            <span class="pill pill-info w-fit">42% (DATOS DEMO)</span>
+          </div>
+          <div class="bar mt-2"><div class="bar-fill" style="width:42%"></div></div>
+          <div class="text-xs text-[#94a3b8] mt-1">98 / 232 GB — nivel de almacenamiento (DEMO)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MODULES GRID ==================== -->
+    <section id="m01" class="mx-auto max-w-7xl px-5 md:px-8 py-2">
+      <div class="section-head">
+        <span class="section-ring">
+          <span class="section-ring-glow"></span>
+          <span class="section-ring-inner">02</span>
+        </span>
+        <div>
+          <div class="section-title">Módulos</div>
+          <div class="text-xs uppercase tracking-widest mt-0.5" style="color:#64748b; letter-spacing:0.14em;">Sistemas de ingeniería de ciberseguridad — DATOS DEMO</div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" id="modules-grid">
+        <!-- M01 -->
+        <div class="card" data-module="m01">
+          <span class="badge badge-cyan w-fit">M01</span>
+          <h3 class="module-name">Device Intelligence</h3>
+          <p class="module-desc">Inferencia de dispositivos conectados a la red interna (DATOS DEMO).</p>
+          <span class="pill pill-ok w-fit">● Operativo (DATOS DEMO)</span>
+          <div class="text-xs text-[#64748b]">Última actividad (DEMO): hace 2 min</div>
+          <a href="#m01" class="btn-neon mt-1">Abrir</a>
+        </div>
+        <!-- M02 -->
+        <div class="card" data-module="m02">
+          <span class="badge badge-cyan w-fit">M02</span>
+          <h3 class="module-name">Network Intelligence</h3>
+          <p class="module-desc">Análisis del tráfico de red y segmentos de la red interna (DATOS DEMO).</p>
+          <span class="pill pill-ok w-fit">● Operativo (DATOS DEMO)</span>
+          <div class="text-xs text-[#64748b]">Última actividad (DEMO): hace 5 min</div>
+          <a href="#m02" class="btn-neon mt-1">Abrir</a>
+        </div>
+        <!-- M03 -->
+        <div class="card" data-module="m03">
+          <span class="badge badge-cyan w-fit">M03</span>
+          <h3 class="module-name">Vulnerability Intelligence</h3>
+          <p class="module-desc">Detección y clasificación de vulnerabilidades con base en inteligencia de amenazas (DATOS DEMO).</p>
+          <span class="pill pill-warn w-fit">● Advertencia (DATOS DEMO)</span>
+          <div class="text-xs text-[#64748b]">Última actividad (DEMO): hace 1 min</div>
+          <a href="#m03" class="btn-neon mt-1">Abrir</a>
+        </div>
+        <!-- M04 -->
+        <div class="card" data-module="m04">
+          <span class="badge badge-cyan w-fit">M04</span>
+          <h3 class="module-name">Security Assessment</h3>
+          <p class="module-desc">Evaluación de seguridad y cumplimiento normativo del entorno (DATOS DEMO).</p>
+          <span class="pill pill-ok w-fit">● Operativo (DATOS DEMO)</span>
+          <div class="text-xs text-[#64748b]">Última actividad (DEMO): hace 8 min</div>
+          <a href="#m04" class="btn-neon mt-1">Abrir</a>
+        </div>
+        <!-- M05 -->
+        <div class="card" data-module="m05">
+          <span class="badge badge-cyan w-fit">M05</span>
+          <h3 class="module-name">Sample Analysis</h3>
+          <p class="module-desc">Análisis de muestras de malware y código sospechoso mediante inteligencia artificial (DATOS DEMO).</p>
+          <span class="pill pill-ok w-fit">● Operativo (DATOS DEMO)</span>
+          <div class="text-xs text-[#64748b]">Última actividad (DEMO): hace 12 min</div>
+          <a href="#m05" class="btn-neon mt-1">Abrir</a>
+        </div>
+        <!-- M06 -->
+        <div class="card" data-module="m06">
+          <span class="badge badge-cyan w-fit">M06</span>
+          <h3 class="module-name">Evidence & Reporting</h3>
+          <p class="module-desc">Evidencia forense y generación de informes de incidente (DATOS DEMO).</p>
+          <span class="pill pill-ok w-fit">● Operativo (DATOS DEMO)</span>
+          <div class="text-xs text-[#64748b]">Última actividad (DEMO): hace 3 min</div>
+          <a href="#m06" class="btn-neon mt-1">Abrir</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESOURCE MONITOR ==================== -->
+    <section id="resources" class="mx-auto max-w-7xl px-5 md:px-8 py-2">
+      <div class="section-head">
+        <span class="section-ring">
+          <span class="section-ring-glow"></span>
+          <span class="section-ring-inner">03</span>
+        </span>
+        <div>
+          <div class="section-title">Resource Monitor</div>
+          <div class="text-xs uppercase tracking-widest mt-0.5" style="color:#64748b; letter-spacing:0.14em;">Indicadores del host — DATOS DEMO</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div class="card">
+          <div class="flex justify-between items-center">
+            <div><div class="font-[Orbitron,sans-serif] font-bold text-[#e2e8f0]">CPU</div><div class="text-[10px] uppercase text-[#64748b]">carga actual</div></div>
+            <span class="pill pill-warn">40% (DATOS DEMO)</span>
+          </div>
+          <div class="bar mt-2"><div class="bar-fill" style="width:40%"></div></div>
+        </div>
+        <div class="card">
+          <div class="flex justify-between items-center">
+            <div><div class="font-[Orbitron,sans-serif] font-bold text-[#e2e8f0]">RAM</div><div class="text-[10px] uppercase text-[#64748b]">uso del sistema</div></div>
+            <span class="pill pill-warn">62% (DATOS DEMO)</span>
+          </div>
+          <div class="bar mt-2"><div class="bar-fill" style="width:62%"></div></div>
+        </div>
+        <div class="card">
+          <div class="flex justify-between items-center">
+            <div><div class="font-[Orbitron,sans-serif] font-bold text-[#e2e8f0]">Almacenamiento</div><div class="text-[10px] uppercase text-[#64748b]">volumen del entorno</div></div>
+            <span class="pill pill-info">42% (DATOS DEMO)</span>
+          </div>
+          <div class="bar mt-2"><div class="bar-fill" style="width:42%"></div></div>
+        </div>
+        <div class="card">
+          <div class="flex justify-between items-center">
+            <div><div class="font-[Orbitron,sans-serif] font-bold text-[#e2e8f0]">Procesos activos</div><div class="text-[10px] uppercase text-[#64748b]">ejecución actual</div></div>
+            <span class="pill pill-ok">8 procesos (DATOS DEMO)</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="flex justify-between items-center">
+            <div><div class="font-[Orbitron,sans-serif] font-bold text-[#e2e8f0]">Kali Linux</div><div class="text-[10px] uppercase text-[#64748b]">entorno de análisis</div></div>
+            <span class="pill pill-ok">● En ejecución (DATOS DEMO)</span>
+          </div>
+          <div class="text-xs text-[#64748b] mt-2">Versión 2025.10 (DATOS DEMO)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. OPERATIONS CENTER ==================== -->
+    <section id="operations" class="mx-auto max-w-7xl px-5 md:px-8 py-2">
+      <div class="section-head">
+        <span class="section-ring">
+          <span class="section-ring-glow"></span>
+          <span class="section-ring-inner">04</span>
+        </span>
+        <div>
+          <div class="section-title">Operations Center</div>
+          <div class="text-xs uppercase tracking-widest mt-0.5" style="color:#64748b; letter-spacing:0.14em;">Comandos, colas y estado de ejecución — DATOS DEMO</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-4 gap-4">
+        <!-- Cola -->
+        <div class="card">
+          <div class="demo-note">🔹 DATOS DEMO</div>
+          <div class="flex items-center gap-2"><div class="flex-1 font-[Orbitron,sans-serif] font-black text-base text-[#e2e8f0]">Colas</div><span class="pill pill-off w-fit">3 items (DATOS DEMO)</span></div>
+          <ul class="flex-1 mt-3 space-y-2">
+            <li class="text-xs text-[#cbd5e1]"><span class="dot-neon"></span>M01 — Análisis de dispositivos — <span class="text-[#94a3b8]">En cola (DEMO)</span></li>
+            <li class="text-xs text-[#cbd5e1]"><span class="dot-neon"></span>M02 — Análisis de red — <span class="text-[#94a3b8]">En cola (DEMO)</span></li>
+            <li class="text-xs text-[#cbd5e1]"><span class="dot-neon"></span>M06 — Generación de informes — <span class="text-[#94a3b8]">En cola (DEMO)</span></li>
+          </ul>
+        </div>
+        <!-- En curso -->
+        <div class="card">
+          <div class="demo-note">🔹 DATOS DEMO</div>
+          <div class="flex items-center gap-2"><div class="flex-1 font-[Orbitron,sans-serif] font-black text-base text-[#e2e8f0]">En curso</div><span class="pill pill-warn w-fit">2 (DATOS DEMO)</span></div>
+          <div class="space-y-3 mt-3">
+            <div class="rounded-lg border border-[#253550] bg-[#16203a] p-3">
+              <div class="flex justify-between items-center"><div class="text-xs font-semibold text-[#e2e8f0]">M03 — Análisis de vulnerabilidades</div><span class="pill pill-warn w-fit">45% (DEMO)</span></div>
+              <div class="bar mt-2"><div class="bar-fill" style="width:45%"></div></div>
+              <div class="flex gap-2 mt-3">
+                <button class="btn-ghost">Pausar (DEMO)</button>
+                <button class="btn-danger">Cancelar (DEMO)</button>
+              </div>
+            </div>
+            <div class="rounded-lg border border-[#253550] bg-[#16203a] p-3">
+              <div class="flex justify-between items-center"><div class="text-xs font-semibold text-[#e2e8f0]">M04 — Evaluación de seguridad</div><span class="pill pill-warn w-fit">60% (DEMO)</span></div>
+              <div class="bar mt-2"><div class="bar-fill" style="width:60%"></div></div>
+              <div class="flex gap-2 mt-3">
+                <button class="btn-ghost">Pausar (DEMO)</button>
+                <button class="btn-danger">Cancelar (DEMO)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Completadas -->
+        <div class="card">
+          <div class="demo-note">🔹 DATOS DEMO</div>
+          <div class="flex items-center gap-2"><div class="flex-1 font-[Orbitron,sans-serif] font-black text-base text-[#e2e8f0]">Completadas</div><span class="pill pill-ok w-fit">4 (DATOS DEMO)</span></div>
+          <ul class="mt-3 space-y-2 text-xs text-[#cbd5e1]">
+            <li>• M01 — Análisis de dispositivos — Completado (DEMO) · 21/11 09:10</li>
+            <li>• M05 — Análisis de muestras — Completado (DEMO) · 21/11 08:42</li>
+            <li>• M02 — Análisis de red — Completado (DEMO) · 20/11 14:05</li>
+            <li>• M06 — Generación de informes — Completado (DEMO) · 20/11 11:22</li>
+          </ul>
+        </div>
+        <!-- Fallidas -->
+        <div class="card">
+          <div class="demo-note">🔹 DATOS DEMO</div>
+          <div class="flex items-center gap-2"><div class="flex-1 font-[Orbitron,sans-serif] font-black text-base text-[#e2e8f0]">Fallidas</div><span class="pill pill-err w-fit">1 (DATOS DEMO)</span></div>
+          <ul class="mt-3 space-y-2 text-xs text-[#fecaca]">
+            <li>• M05 — Análisis de muestras — Fallido (DEMO) · 20/11 14:22<br/><span class="text-[#94a3b8]">Error: dependencia M03 no disponible</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. RECENT ACTIVITY ==================== -->
+    <section id="recent-activity" class="mx-auto max-w-7xl px-5 md:px-8 py-2">
+      <div class="section-head">
+        <span class="section-ring">
+          <span class="section-ring-glow"></span>
+          <span class="section-ring-inner">05</span>
+        </span>
+        <div>
+          <div class="section-title">Recent Activity</div>
+          <div class="text-xs uppercase tracking-widest mt-0.5" style="color:#64748b; letter-spacing:0.14em;">Registro de actividad — DATOS DEMO</div>
+        </div>
+      </div>
+
+      <div class="demo-note">🔹 DATOS DEMO</div>
+      <div class="table-wrap mt-2">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th><th>Módulo</th><th>Operación</th><th>Estado</th><th>Registros</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>22/11/2026 · 10:30 (DATOS DEMO)</td>
+              <td>M01</td><td>Análisis de dispositivos</td>
+              <td><span class="pill pill-ok w-fit">Completado (DEMO)</span></td>
+              <td><a href="#" class="link-neon">Registros</a></td>
+            </tr>
+            <tr>
+              <td>22/11/2026 · 10:31 (DATOS DEMO)</td>
+              <td>M02</td><td>Análisis de red</td>
+              <td><span class="pill pill-warn w-fit">En progreso (DEMO)</span></td>
+              <td><a href="#" class="link-neon">Registros</a></td>
+            </tr>
+            <tr>
+              <td>22/11/2026 · 10:29 (DATOS DEMO)</td>
+              <td>M03</td><td>Detección de vulnerabilidades</td>
+              <td><span class="pill pill-warn w-fit">Advertencia (DEMO)</span></td>
+              <td><a href="#" class="link-neon">Registros</a></td>
+            </tr>
+            <tr>
+              <td>22/11/2026 · 10:27 (DATOS DEMO)</td>
+              <td>M04</td><td>Evaluación de seguridad</td>
+              <td><span class="pill pill-ok w-fit">Operativo (DEMO)</span></td>
+              <td><a href="#" class="link-neon">Registros</a></td>
+            </tr>
+            <tr>
+              <td>22/11/2026 · 10:20 (DATOS DEMO)</td>
+              <td>M06</td><td>Generación de informes</td>
+              <td><span class="pill pill-ok w-fit">Completado (DEMO)</span></td>
+              <td><a href="#" class="link-neon">Registros</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ALERTS CENTER ==================== -->
+    <section id="alerts" class="mx-auto max-w-7xl px-5 md:px-8 py-2">
+      <div class="section-head">
+        <span class="section-ring">
+          <span class="section-ring-glow"></span>
+          <span class="section-ring-inner">06</span>
+        </span>
+        <div>
+          <div class="section-title">Alerts Center</div>
+          <div class="text-xs uppercase tracking-widest mt-0.5" style="color:#64748b; letter-spacing:0.14em;">Incidencias y hallazgos — DATOS DEMO</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4" id="alerts-center">
+        <div class="card">
+          <div class="flex items-center justify-between"><div class="font-[Orbitron,sans-serif] font-bold text-[#e2e8f0]">Errores <span class="pill pill-err w-fit ml-2">1 (DATOS DEMO)</span></div></div>
+          <ul class="space-y-2 mt-3 text-xs text-[#fecaca]">
+            <li>• M03 — Dependencia crítica: Kali Linux no disponible (DEMO)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="flex items-center justify-between"><div class="font-[Orbitron,sans-serif] font-bold text-[#e2e8f0]">Advertencias <span class="pill pill-warn w-fit ml-2">2 (DATOS DEMO)</span></div></div>
+          <ul class="space-y-2 mt-3 text-xs text-[#fde68a]">
+            <li>• M04 — Informe de evaluación pendiente por datos insuficientes (DEMO)</li>
+            <li>• M06 — Problemas de integridad en cadena de custodia: ev-004 (DEMO)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="flex items-center justify-between"><div class="font-[Orbitron,sans-serif] font-bold text-[#e2e8f0]">Dependencias faltantes <span class="pill pill-off w-fit ml-2">2 (DATOS DEMO)</span></div></div>
+          <ul class="space-y-2 mt-3 text-xs text-[#94a3b8]">
+            <li>• Kali Linux — no detectada en PATH (DEMO)</li>
+            <li>• Herramienta M03 — actualización requerida (DEMO)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="flex items-center justify-between"><div class="font-[Orbitron,sans-serif] font-bold text-[#e2e8f0]">Problemas de integridad <span class="pill pill-err w-fit ml-2">1 (DATOS DEMO)</span></div></div>
+          <ul class="space-y-2 mt-3 text-xs text-[#fecaca]">
+            <li>• Cadena de custodia: m03/ev-004 — hash de evidencia diferente (DEMO)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. QUICK ACTIONS ==================== -->
+    <section id="quick-actions" class="mx-auto max-w-7xl px-5 md:px-8 py-2">
+      <div class="section-head">
+        <span class="section-ring">
+          <span class="section-ring-glow"></span>
+          <span class="section-ring-inner">07</span>
+        </span>
+        <div>
+          <div class="section-title">Quick Actions</div>
+          <div class="text-xs uppercase tracking-widest mt-0.5" style="color:#64748b; letter-spacing:0.14em;">Acciones rápidas del catálogo de PISTACHE — DATOS DEMO</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <button class="btn-neon h-12" data-action="nueva-investigacion">Nueva investigación</button>
+        <button class="btn-neon h-12" data-action="evaluacion-seguridad">Evaluación de seguridad</button>
+        <button class="btn-neon h-12" data-action="consulta-cve">Consulta CVE</button>
+        <button class="btn-neon h-12" data-action="analisis-muestras">Análisis de muestras</button>
+        <button class="btn-neon h-12" data-action="generacion-informes">Generación de informes</button>
+        <button class="btn-neon h-12" data-action="consulta-evidencias">Consulta de evidencias</button>
+      </div>
+      <div class="demo-note mt-3">🔹 Acciones visualmente identificables (DATOS DEMO — Sin ejecución real)</div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#1e293b]/60 py-5 text-center text-[11px] text-[#64748b]">
+    PISTACHE · Dashboard Principal — DATOS DEMO. No se muestran resultados reales de auditoría.
+    Interfaz tecnológica, profesional, oscura y modular adaptable a escritorio.
+  </footer>
+
+  <script>
+    // Hora y fecha actual en la cabecera
+    (function () {
+      const el = document.getElementById('clock');
+      if (!el) return;
+      const fmt = (d) =>
+        d.toLocaleString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      el.textContent = fmt(new Date());
+    })();
+
+    // Tabs de navegación: resaltar sección actual por el ancla
+    (function () {
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

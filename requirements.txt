@@ -1,0 +1,2 @@
+# Sin dependencias externas: usa solo la biblioteca estandar.
+# Requiere Ollama instalado (https://ollama.com).
